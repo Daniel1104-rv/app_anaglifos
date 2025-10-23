@@ -19,48 +19,8 @@ const anaglifos = [
   "images/anaglifo17.jpeg",
   "images/anaglifo18.jpeg",
 ];
-
-const sideLeft = [
-  "images/side1L.jpeg",
-  "images/side2L.jpeg",
-  "images/side3L.jpeg",
-  "images/side4L.jpeg",
-  "images/side5L.jpeg",
-  "images/side6L.jpeg",
-  "images/side7L.jpeg",
-  "images/side8L.jpeg",
-  "images/side9L.jpeg",
-  "images/side10L.jpeg",
-  "images/side11L.jpeg",
-  "images/side12L.jpeg",
-  "images/side13L.jpeg",
-  "images/side14L.jpeg",
-  "images/side15L.jpeg",
-  "images/side16L.jpeg",
-  "images/side17L.jpeg",
-  "images/side18L.jpeg",
-];
-
-const sideRight = [
-  "images/side1R.jpeg",
-  "images/side2R.jpeg",
-  "images/side3R.jpeg",
-  "images/side4R.jpeg",
-  "images/side5R.jpeg",
-  "images/side6R.jpeg",
-  "images/side7R.jpeg",
-  "images/side8R.jpeg",
-  "images/side9R.jpeg",
-  "images/side10R.jpeg",
-  "images/side11R.jpeg",
-  "images/side12R.jpeg",
-  "images/side13R.jpeg",
-  "images/side14R.jpeg",
-  "images/side15R.jpeg",
-  "images/side16R.jpeg",
-  "images/side17R.jpeg",
-  "images/side18R.jpeg",
-];
+const sideLeft = anaglifos.map((_, i) => `images/side${i + 1}L.jpeg`);
+const sideRight = anaglifos.map((_, i) => `images/side${i + 1}R.jpeg`);
 
 let index = 0;
 
@@ -86,14 +46,29 @@ function updateImages() {
   }, 300);
 }
 
-// Botón siguiente
+// Botones de navegación
 nextBtn.addEventListener("click", () => {
   index = (index + 1) % anaglifos.length;
   updateImages();
 });
 
-// Botón anterior
 prevBtn.addEventListener("click", () => {
   index = (index - 1 + anaglifos.length) % anaglifos.length;
   updateImages();
+});
+
+// 🔹 Fullscreen Modal para anaglifo
+const fullscreenModal = document.getElementById("fullscreenModal");
+const fullscreenImg = document.getElementById("fullscreenImg");
+const closeFullscreen = document.getElementById("closeFullscreen");
+
+anaglifoImg.addEventListener("click", () => {
+  fullscreenImg.src = anaglifoImg.src;
+  fullscreenModal.style.display = "flex";
+  document.body.style.overflow = "hidden"; // evita scroll
+});
+
+closeFullscreen.addEventListener("click", () => {
+  fullscreenModal.style.display = "none";
+  document.body.style.overflow = "auto";
 });

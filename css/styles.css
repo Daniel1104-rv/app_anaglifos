@@ -11,17 +11,14 @@ body {
 .navbar {
   background: linear-gradient(90deg, #007bff, #00c6ff);
   box-shadow: 0 4px 15px rgba(0, 255, 255, 0.3);
-  font-family: "Poppins", sans-serif;
   padding: 0.8rem 1rem;
   transition: all 0.3s ease;
 }
 
-/* 🔹 Nombre de la app */
 .navbar-brand {
   font-weight: 700;
   font-size: 1.3rem;
-  letter-spacing: 1px;
-  color: #ffffff;
+  color: #fff;
   text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
   transition: transform 0.3s ease, text-shadow 0.3s ease;
 }
@@ -31,7 +28,6 @@ body {
   text-shadow: 0 0 20px #00f0ff;
 }
 
-/* 🔹 Links */
 .nav-link {
   color: #e3faff !important;
   font-weight: 500;
@@ -40,7 +36,6 @@ body {
   transition: color 0.3s ease, transform 0.3s ease;
 }
 
-/* Efecto neón al pasar el mouse */
 .nav-link::after {
   content: "";
   position: absolute;
@@ -61,16 +56,6 @@ body {
 .nav-link:hover::after {
   width: 100%;
 }
-
-/* 🔹 En pantallas pequeñas */
-.navbar-toggler {
-  border-color: rgba(255, 255, 255, 0.5);
-}
-
-.navbar-toggler-icon {
-  filter: drop-shadow(0 0 5px cyan);
-}
-
 
 /* 🔹 TÍTULOS */
 .section-title {
@@ -103,6 +88,7 @@ body {
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
   transition: opacity 0.6s ease-in-out, transform 0.3s ease-in-out;
+  cursor: pointer;
 }
 
 /* 🔹 Botones de navegación */
@@ -146,6 +132,55 @@ body {
   transform: scale(1.05);
 }
 
+/* 🔹 FULLSCREEN MODAL */
+.fullscreen-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(6px);
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.fullscreen-modal img {
+  max-width: 90%;
+  max-height: 85%;
+  border-radius: 10px;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.6);
+  animation: fadeIn 0.3s ease;
+}
+
+.close-btn {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  color: #00ffff;
+  background: transparent;
+  border: 2px solid #00ffff;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+  background: #00ffff;
+  color: #000;
+  box-shadow: 0 0 15px #00ffff;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 /* 🔹 FOOTER */
 footer {
   background: linear-gradient(90deg, #0072ff, #00c6ff);
@@ -179,7 +214,7 @@ footer {
     font-size: 1.2rem;
   }
 }
+
 html {
   scroll-behavior: smooth;
 }
-
