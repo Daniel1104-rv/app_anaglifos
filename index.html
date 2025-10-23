@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visualización Estereoscópica - Imágenes Anaglifo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="images/icon1.png" type="image/png">
+
+</head>
+
+<body>
+  <!-- 🔹 NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">IMÁGENES ANAGLIFO</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="#visor">Visualización</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#byside">BySide</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 🔹 VISOR ESTEREOSCÓPICO -->
+  <section id="visor" class="container my-5 text-center">
+    <h2 class="section-title">Visualización Estereoscópica</h2>
+    <p class="text-light mb-4">
+      Usa tus lentes rojo y cian para ver las imágenes en 3D.  
+      Cambia entre las imágenes con las flechas ⬅️ ➡️.
+    </p>
+
+    <div class="viewer-container">
+      <button id="prevBtn" class="nav-btn">⬅️</button>
+      <img id="anaglifoImg" src="images/anaglifo1.jpeg" alt="Anaglifo 1" />
+      <button id="nextBtn" class="nav-btn">➡️</button>
+    </div>
+  </section>
+
+  <!-- 🔹 SECCIÓN BYSIDE -->
+  <section id="byside" class="container my-5 text-center">
+    <h4 class="section-subtitle">Versión Side-by-Side Correspondiente</h4>
+    <p class="text-light">Visualización estereoscópica lado a lado para observar la profundidad en 3D.</p>
+    <div class="side-container">
+      <img id="sideLeft" src="images/side1L.jpeg" alt="Lado Izquierdo" />
+      <img id="sideRight" src="images/side1R.jpeg" alt="Lado Derecho" />
+    </div>
+  </section>
+
+  <!-- 🔹 FOOTER -->
+  <footer>
+    Desarrollado por <strong>DANIEL RODRÍGUEZ DEL VALLE</strong> © 2025
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
